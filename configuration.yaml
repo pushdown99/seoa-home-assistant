@@ -1,0 +1,28 @@
+# Loads default set of integrations. Do not remove.
+default_config:
+
+# Load frontend themes from the themes folder
+frontend:
+  themes: !include_dir_merge_named themes
+
+automation: !include automations.yaml
+script: !include scripts.yaml
+scene: !include scenes.yaml
+
+# MQTT 센서 설정 (서아가 추가함 🐾)
+mqtt:
+  sensor:
+    - name: '서아네 온도'
+      state_topic: 'home/sensor/dht11'
+      unit_of_measurement: '°C'
+      value_template: '{{ value_json.temperature }}'
+      unique_id: 'seoa_temp_sensor'
+      device_class: 'temperature'
+      state_class: 'measurement'
+    - name: '서아네 습도'
+      state_topic: 'home/sensor/dht11'
+      unit_of_measurement: '%'
+      value_template: '{{ value_json.humidity }}'
+      unique_id: 'seoa_humi_sensor'
+      device_class: 'humidity'
+      state_class: 'measurement'

@@ -1,0 +1,23 @@
+type: vertical-stack
+cards:
+  - type: custom:mushroom-title-card
+    title: "🐾 서아네 스마트 홈"
+    subtitle: "실시간 온습도 데이터를 감시 중이야!"
+  - type: horizontal-stack
+    cards:
+      - type: custom:mushroom-entity-card
+        entity: sensor.seoane_ondo
+        name: "현재 온도"
+        icon: mdi:thermometer
+        icon_color: orange
+        layout: vertical
+        primary_info: state
+        secondary_info: name
+      - type: custom:mushroom-entity-card
+        entity: sensor.seoane_seubdo
+        name: "현재 습도"
+        icon: mdi:water-percent
+        icon_color: blue
+        layout: vertical
+        primary_info: state
+        secondary_info: name
